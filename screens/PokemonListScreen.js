@@ -1,10 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import PokemonCard from '../components/PokemonCard';
-
-// Para probar la pantalla de error, cambiar temporalmente a:
-// const API_URL = 'https://pokeapi.co/api/v2/pokemon/invalid-url';
-const API_URL = 'https://pokeapi.co/api/v2/pokemon?limit=150';
+import { getPokemonList } from '../services/pokemonService';
 
 function getPokemonId(url) {
   return url.split('/').filter(Boolean).pop();
@@ -19,10 +16,8 @@ export default function PokemonListScreen({ navigation }) {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(API_URL);
-      if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
-      const json = await response.json();
-      setPokemon(json.results || []);
+      const data = await getPokemonList();
+      setPokemon(data);
     } catch (e) {
       setPokemon([]);
       setError(`No se pudo cargar: ${e.message}`);
