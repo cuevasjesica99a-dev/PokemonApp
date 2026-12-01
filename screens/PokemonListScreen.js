@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import PokemonCard from '../components/PokemonCard';
 
 // Para probar la pantalla de error, cambiar temporalmente a:
 // const API_URL = 'https://pokeapi.co/api/v2/pokemon/invalid-url';
@@ -61,17 +62,13 @@ export default function PokemonListScreen({ navigation }) {
       ListEmptyComponent={<Text style={styles.empty}>No hay Pokémon para mostrar.</Text>}
       renderItem={({ item }) => {
         const id = getPokemonId(item.url);
+        const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
         return (
-          <Pressable
-            style={styles.row}
+          <PokemonCard
+            name={item.name}
+            spriteUrl={`${base}/${id}.png`}
             onPress={() => navigation.navigate('PokemonDetail', { name: item.name })}
-          >
-            <Image
-              style={styles.sprite}
-              source={{ uri: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png` }}
-            />
-            <Text style={styles.name}>{item.name.charAt(0).toUpperCase() + item.name.slice(1)}</Text>
-          </Pressable>
+          />
         );
       }}
     />
@@ -80,17 +77,6 @@ export default function PokemonListScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f2f2f2', padding: 20 },
-  row: {
-    height: 60,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eeeeee',
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
-  },
-  sprite: { width: 44, height: 44, marginRight: 18 },
-  name: { fontSize: 16, fontWeight: 'bold', color: '#111' },
   error: { color: '#c62828', textAlign: 'center', marginBottom: 12 },
   button: { backgroundColor: '#2196f3', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 2 },
   buttonText: { color: 'white', fontWeight: 'bold' },
