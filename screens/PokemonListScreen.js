@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import PokemonCard from '../components/PokemonCard';
 import { getPokemonList } from '../services/pokemonService';
+import { SPRITES_BASE_URL } from '../constants/api';
 
 function getPokemonId(url) {
   return url.split('/').filter(Boolean).pop();
@@ -57,11 +58,11 @@ export default function PokemonListScreen({ navigation }) {
       ListEmptyComponent={<Text style={styles.empty}>No hay Pokémon para mostrar.</Text>}
       renderItem={({ item }) => {
         const id = getPokemonId(item.url);
-        const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+       
         return (
           <PokemonCard
             name={item.name}
-            spriteUrl={`${base}/${id}.png`}
+            spriteUrl={`${SPRITES_BASE_URL}/${id}.png`}
             onPress={() => navigation.navigate('PokemonDetail', { name: item.name })}
           />
         );
